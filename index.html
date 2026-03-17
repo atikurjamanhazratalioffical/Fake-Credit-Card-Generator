@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ══════════════ CARD FLIP ══════════════ -->
+  <div class="card-scene" id="cardScene">
+    <div class="card-flipper">
+
+      <!-- FRONT -->
+      <div class="card-face card-front">
+        <div class="card-shine"></div>
+        <div class="card-content">
+          <div class="card-top">
+            <div>
+              <div class="card-brand-name">CreditCard</div>
+              <div class="chip"><div class="chip-line"></div></div>
+            </div>
+            <div class="mc-logo">
+              <div class="mc-circle"></div>
+              <div class="mc-circle"></div>
+            </div>
+          </div>
+          <div class="card-number-display" id="live-number">1234 5*** **** ****</div>
+          <div class="card-bottom">
+            <div class="card-field">
+              <div class="card-field-label">Card Holder</div>
+              <div class="card-field-value" id="live-name">Full Name</div>
+            </div>
+            <div class="card-field right">
+              <div class="card-field-label">Expires</div>
+              <div class="card-field-value" id="live-expiry">MM/YY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK -->
+      <div class="card-face card-back">
+        <div class="card-shine"></div>
+        <div class="back-mc">
+          <div class="mc-circle"></div>
+          <div class="mc-circle"></div>
+        </div>
+        <div class="back-content">
+          <div class="mag-stripe"></div>
+          <div class="sig-area">
+            <div class="sig-strip">
+              <span class="sig-text">AUTHORIZED SIGNATURE — NOT VALID UNLESS SIGNED</span>
+            </div>
+            <div class="cvv-box">
+              <span class="cvv-label-small">CVV</span>
+              <span class="cvv-value" id="live-cvv">•••</span>
+            </div>
+          </div>
+          <div class="back-label-row">
+            <span class="back-label">For customer service call the number on the front of the card</span>
+          </div>
+          <div class="back-bottom-row">
+            <span class="back-card-num" id="back-number">**** **** **** ****</span>
+            <span class="back-expiry"   id="back-expiry">MM/YY</span>
+          </div>
+          <div class="hologram"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <div class="field-group">
+      <label>Card Number</label>
+      <input type="text" id="inp-number" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+    </div>
+    <div class="field-group">
+      <label>Card Holder</label>
+      <input type="text" id="inp-name" placeholder="Full Name">
+    </div>
+    <div class="row-3">
+      <div class="field-group">
+        <label>Month</label>
+        <input type="text" id="inp-month" placeholder="MM" maxlength="2" inputmode="numeric">
+      </div>
+      <div class="field-group">
+        <label>Year</label>
+        <input type="text" id="inp-year" placeholder="YY" maxlength="2" inputmode="numeric">
+      </div>
+      <div class="field-group">
+        <label>CVV</label>
+        <input type="password" id="inp-cvv" placeholder="•••" maxlength="4" inputmode="numeric">
+      </div>
+    </div>
+    <button class="btn-pay" onclick="openModal()">Print Now &amp; Download</button>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-title">Your Card Preview</div>
+
+
+    <div id="capture-card">
+      <div class="card-shine"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div>
+            <div class="card-brand-name">CreditCard</div>
+            <div class="chip"><div class="chip-line"></div></div>
+          </div>
+          <div class="mc-logo">
+            <div class="mc-circle"></div>
+            <div class="mc-circle"></div>
+          </div>
+        </div>
+        <div class="card-number-display" id="modal-number">1234 5*** **** ****</div>
+        <div class="card-bottom">
+          <div class="card-field">
+            <div class="card-field-label">Card Holder</div>
+            <div class="card-field-value" id="modal-name">Full Name</div>
+          </div>
+          <div class="card-field right">
+            <div class="card-field-label">Expires</div>
+            <div class="card-field-value" id="modal-expiry">MM/YY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="capture-card-back" style="display:none; width:380px; height:224px; border-radius:18px; position:relative; overflow:hidden; background:linear-gradient(135deg,#0f0d2e 0%,#1c1450 40%,#110e38 70%,#070615 100%); box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07); flex-shrink:0;">
+      <div class="card-shine"></div>
+      <div class="back-mc"><div class="mc-circle"></div><div class="mc-circle"></div></div>
+      <div class="back-content">
+        <div class="mag-stripe"></div>
+        <div class="sig-area">
+          <div class="sig-strip">
+            <span class="sig-text">AUTHORIZED SIGNATURE — NOT VALID UNLESS SIGNED</span>
+          </div>
+          <div class="cvv-box">
+            <span class="cvv-label-small">CVV</span>
+            <span class="cvv-value" id="modal-cvv">•••</span>
+          </div>
+        </div>
+        <div class="back-label-row">
+          <span class="back-label">For customer service call the number on the front of the card</span>
+        </div>
+        <div class="back-bottom-row">
+          <span class="back-card-num" id="modal-back-number">**** **** **** ****</span>
+          <span class="back-expiry"   id="modal-back-expiry">MM/YY</span>
+        </div>
+        <div style="position:absolute;bottom:16px;right:18px;width:42px;height:42px;border-radius:50%;background:conic-gradient(#a855f7,#3b82f6,#06b6d4,#10b981,#f59e0b,#ef4444,#a855f7);opacity:.7;box-shadow:0 0 14px rgba(168,85,247,.5);"></div>
+      </div>
+    </div>
+
+
+    <img id="preview-img" alt="Card Preview">
+
+    <div class="loading-msg" id="loading-msg">⏳ Generating card image...</div>
+
+    <div class="modal-actions">
+      <button class="btn-action btn-download" onclick="doDownload()">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PNG
+      </button>
+      <button class="btn-action btn-print" onclick="doPrint()">
+        <svg class="icon" viewBox="0 0 24 24">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Print Card
+      </button>
+    </div>
+
+    <button class="btn-close" onclick="closeModal()">✕ &nbsp; Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
